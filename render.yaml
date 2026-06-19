@@ -1,0 +1,27 @@
+# Render Blueprint: provisions the backend web service + a managed PostgreSQL DB.
+# In Render: New + > Blueprint > connect this repo. Render reads this file.
+services:
+  - type: web
+    name: inventory-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      # DATABASE_URL is wired automatically from the database below.
+      - key: DATABASE_URL
+        fromDatabase:
+          name: inventory-db
+          property: connectionString
+      # Set this to your deployed frontend URL after the frontend is live.
+      - key: CORS_ORIGINS
+        sync: false
+      - key: LOW_STOCK_THRESHOLD
+        value: "10"
+
+databases:
+  - name: inventory-db
+    plan: free
+    databaseName: inventory
+    user: inventory

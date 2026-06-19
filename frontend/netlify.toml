@@ -1,0 +1,12 @@
+# Netlify config (alternative to Vercel). Set VITE_API_BASE_URL in
+# Site settings > Environment variables before deploying.
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+# SPA fallback so React Router routes resolve.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
